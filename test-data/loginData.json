@@ -1,0 +1,7 @@
+[
+
+    {"username": "rahulshettyacademy", "password" : "Learning@830$3mK2", "expectedResult": "success"},
+    {"username": "wronguName", "password" : "Learning@830$3mK2", "expectedResult": "failure"},
+    {"username": "rahulshettyacademy", "password" : "wrongPassword", "expectedResult": "failure"}
+   
+]

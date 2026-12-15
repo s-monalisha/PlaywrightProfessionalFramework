@@ -1,0 +1,24 @@
+.env
+auth/
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Authentication data
+auth/
+
+# Playwright reports and test results
+playwright-report/
+test-results/
+
+# Logs
+logs/
+
+# Screenshots
+screenshots/
+
+# Operating system files
+.DS_Store
+Thumbs.db
