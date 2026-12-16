@@ -60,19 +60,26 @@ test('Mock API error response - 500', async ({ page }) => {
     await expect(page.locator('body')).toContainText('Internal Server Error');
 });
 
+
 test('Modify actual API response using route.fetch', async ({ page }) => {
 
     await page.route('https://jsonplaceholder.typicode.com/posts/1', async route => {
 
-        const response = await route.fetch();
+        // Request an uncompressed response from the server
+        const response = await route.fetch({
+            headers: {
+                ...route.request().headers(),
+                'accept-encoding': 'identity'
+            }
+        });
 
-        const responseBody = await response.json();
+        const postData = await response.json();
 
-        responseBody.title = 'Modified by Playwright';
+        postData.title = 'Modified by Playwright';
 
         await route.fulfill({
             response,
-            json: responseBody
+            json: postData
         });
     });
 
@@ -80,6 +87,7 @@ test('Modify actual API response using route.fetch', async ({ page }) => {
 
     await expect(page.locator('body')).toContainText('Modified by Playwright');
 });
+
 
 test('Block API request using route.abort', async ({ page }) => {
 
